@@ -62,6 +62,29 @@ function Link-Item($Source, $Destination) {
     Write-Host "Linked $Destination"
 }
 
+function Install-GitPullTask($Checkout) {
+    $git = (Get-Command git.exe -CommandType Application).Source
+    $gitLiteral = $git.Replace("'", "''")
+    $command = @"
+`$env:GIT_TERMINAL_PROMPT = '0'
+& '$gitLiteral' -c credential.interactive=false pull --ff-only
+exit `$LASTEXITCODE
+"@
+    $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
+    $powershell = Join-Path $PSHOME 'powershell.exe'
+    $action = New-ScheduledTaskAction -Execute $powershell -WorkingDirectory $Checkout `
+        -Argument "-NoProfile -NonInteractive -WindowStyle Hidden -EncodedCommand $encoded"
+    $interval = New-TimeSpan -Minutes 15
+    $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).Add($interval) -RepetitionInterval $interval
+    $userSid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+    $principal = New-ScheduledTaskPrincipal -UserId $userSid -LogonType Interactive -RunLevel Limited
+    $settings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew `
+        -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
+
+    Register-ScheduledTask -TaskName "Codetrek Agents Git Pull ($userSid)" -Action $action `
+        -Trigger $trigger -Principal $principal -Settings $settings -Force | Out-Null
+}
+
 try {
     $profileRoot = [System.IO.Path]::GetFullPath($env:USERPROFILE)
     $repo = Split-Path -Parent $env:ENV_SETUP_FILE
@@ -85,6 +108,9 @@ try {
     Ensure-Directory $copilot
     Link-Item (Join-Path $agents 'skills') (Join-Path $copilot 'skills')
     Link-Item (Join-Path $agents 'agents') (Join-Path $copilot 'agents')
+
+    Install-GitPullTask $repo
+
     Write-Host 'Done!'
 } catch {
     [Console]::Error.WriteLine("ERROR: " + $_.Exception.Message)

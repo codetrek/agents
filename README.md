@@ -18,7 +18,7 @@ On macOS or Linux, make sure `crontab` is available and the system's cron servic
 curl -fsSL https://raw.githubusercontent.com/codetrek/agents/main/install.sh | bash
 ```
 
-On Windows, run this from Command Prompt. Windows setup uses Windows PowerShell and directory symbolic links; enable Developer Mode or run from an Administrator terminal.
+On Windows, run this from Command Prompt with Task Scheduler available. Windows setup uses Windows PowerShell and directory symbolic links; enable Developer Mode or run from an Administrator terminal under your own account.
 
 ```bat
 curl.exe -fsSL https://raw.githubusercontent.com/codetrek/agents/main/install.cmd -o "%TEMP%\codetrek-agents-install.cmd" && call "%TEMP%\codetrek-agents-install.cmd"
@@ -32,8 +32,8 @@ Setup keeps links that already point to the intended location and repairs links 
 
 ## Updates and removal
 
-On macOS and Linux, setup adds a job to your crontab that runs `git pull --ff-only` in the installed checkout every five minutes. It preserves existing jobs and does not add another copy when setup is rerun. The scheduled job cannot prompt for credentials, so a private remote needs authentication that works unattended. Windows users can run `git pull --ff-only` in the checkout to update; the same command also works for an immediate update on macOS and Linux.
+Setup schedules `git pull --ff-only` in the installed checkout every 15 minutes. On macOS and Linux it uses your crontab; on Windows it uses Task Scheduler and runs while your account is signed in. Rerun setup to apply the current interval. It updates your existing scheduled job and preserves unrelated jobs. Private remotes need authentication that works unattended. For an immediate update, run `git pull --ff-only` in the checkout.
 
 The installed skills link to the checkout, so changes are reflected on disk immediately. Start a new agent session if an existing one still shows the previous catalog. Rerun setup to restore missing or incorrect links.
 
-To disable automatic updates, run `crontab -e` and remove the line marked `codetrek-agents:git-pull`. To uninstall, also remove the links created by setup and keep the checkout intact.
+To disable automatic updates on macOS or Linux, run `crontab -e` and remove the line marked `codetrek-agents:git-pull`. On Windows, open Task Scheduler Library and delete your `Codetrek Agents Git Pull` task (its name ends with your Windows account SID). To uninstall, also remove the links created by setup and keep the checkout intact.

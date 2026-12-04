@@ -22,8 +22,8 @@ function symlnk() {
 }
 
 function install_git_pull_cron() {
-    local entry='*/5 * * * * PATH="/opt/homebrew/bin:/usr/local/bin:$PATH" GIT_TERMINAL_PROMPT=0 git -C "$HOME/.agents" pull --ff-only >/dev/null # codetrek-agents:git-pull'
-    local current
+    local entry='*/15 * * * * PATH="/opt/homebrew/bin:/usr/local/bin:$PATH" GIT_TERMINAL_PROMPT=0 git -C "$HOME/.agents" pull --ff-only >/dev/null # codetrek-agents:git-pull'
+    local current updated
 
     if ! current=$(LC_ALL=C crontab -l 2>&1); then
         case "$current" in
@@ -32,16 +32,22 @@ function install_git_pull_cron() {
         esac
     fi
 
-    if grep -Fqx -- "$entry" <<< "$current"; then
-        return 0
+    if [[ -z "$current" ]]; then
+        updated=$entry
+    else
+        updated=$(awk -v entry="$entry" '
+            !/^[[:space:]]*#/ && / # codetrek-agents:git-pull$/ {
+                if (!installed++) print entry
+                next
+            }
+            { print }
+            END { if (!installed) print entry }
+        ' <<< "$current")
     fi
 
-    {
-        if [[ -n "$current" ]]; then
-            printf '%s\n' "$current"
-        fi
-        printf '%s\n' "$entry"
-    } | crontab -
+    if [[ "$updated" != "$current" ]]; then
+        printf '%s\n' "$updated" | crontab -
+    fi
 }
 
 ######################
