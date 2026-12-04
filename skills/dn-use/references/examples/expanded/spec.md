@@ -4,7 +4,6 @@
 
 - Author: repository contributors
 - Status: draft
-- Issue: #127
 - Upstream: [intent](intent.md); [test flows](test-flows.md); [side effects](side-effects.md); [telemetry](telem.md)
 
 ## Contract

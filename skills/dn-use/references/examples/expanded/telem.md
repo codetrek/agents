@@ -4,7 +4,6 @@
 
 - Author: repository contributors
 - Status: draft
-- Issue: #127
 - Upstream: [intent](intent.md); [spec](spec.md); [test flows](test-flows.md)
 
 Reuse existing connection, authorization and tool error reporting. A fixed

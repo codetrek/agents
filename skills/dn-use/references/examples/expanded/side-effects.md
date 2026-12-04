@@ -4,7 +4,6 @@
 
 - Author: repository contributors
 - Status: draft
-- Issue: #127
 - Upstream: [intent](intent.md); [spec](spec.md); [test flows](test-flows.md)
 
 - External services: MCP servers see the new initialization names. Name-based

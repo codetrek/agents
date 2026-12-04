@@ -1,6 +1,12 @@
 # Agent skills
 
-Reusable agent skills live in `skills/<name>/`. Each directory has a `SKILL.md` entry point and may contain agent metadata or supporting references. Keep the checkout in place: installed skills link to these directories, so edits are immediately available on disk.
+Reusable agent skills live in `skills/<name>/`. Each directory has a `SKILL.md` entry point and may include agent metadata or supporting references.
+
+## Daynight workflow boundaries
+
+**If Daynight were removed, would these instructions still help an agent produce a standalone deliverable?** If so, put the method in the relevant skill. For example, `my-architect-and-design` defines how to produce and review a design, whether or not the work is tracked in Daynight.
+
+Keep authorization, stages, handoffs, and stopping conditions in `dn-use`: it decides when a skill should run and what happens with its result. For example, `investigate-defect` produces diagnosis and repair evidence on its own; `dn-use` decides whether to stop at the findings, register a fix task, or hand it to a Worker. Leave Daynight commands, fields, and product behavior to the CLI and MCP tools and manuals.
 
 ## Install
 
@@ -26,4 +32,4 @@ Setup keeps links that already point to the intended location and repairs links 
 
 ## Update
 
-Run `git pull --ff-only` in this checkout. New and removed skills are reflected through the directory links; start a new agent session if an existing one still shows the previous catalog. Rerun setup to restore missing or incorrect links. To uninstall, remove the links created by setup and keep the checkout intact.
+Keep the checkout in place and run `git pull --ff-only` there. The installed skills link to this checkout, so skill changes are reflected on disk immediately. Start a new agent session if an existing one still shows the previous catalog. Rerun setup to restore missing or incorrect links. To uninstall, remove the links created by setup and keep the checkout intact.

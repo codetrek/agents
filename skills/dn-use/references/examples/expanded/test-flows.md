@@ -4,7 +4,6 @@
 
 - Author: repository contributors
 - Status: draft
-- Issue: #127
 - Upstream: [intent](intent.md); [spec](spec.md)
 
 Use the existing deterministic transport/adapter fixtures and official SDK. No

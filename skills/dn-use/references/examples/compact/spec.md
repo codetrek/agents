@@ -4,7 +4,6 @@
 
 Author: Societas contributors
 Status: draft
-Issue: #11535
 Upstream: Composer dictation; streaming transcription;
 consumer delivery #10360
 

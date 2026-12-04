@@ -4,7 +4,6 @@
 
 - Author: repository contributors
 - Status: draft
-- Issue: #127
 - Upstream: [spec](spec.md); [test flows](test-flows.md); [side effects](side-effects.md); [telemetry](telem.md)
 
 Implement only after this proposal merges. Use small PRs with `Refs #127`,

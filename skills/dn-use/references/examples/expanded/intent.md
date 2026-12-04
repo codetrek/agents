@@ -4,7 +4,6 @@
 
 - Author: repository contributors
 - Status: draft
-- Issue: #127
 - Upstream: Retained names in the earlier internal naming migration (summarized below)
 
 New MCP connections still identify this application as `rakazo`. Use Societas

@@ -1,7 +1,7 @@
 interface:
   display_name: "使用 Daynight"
-  short_description: "按工作目标和正式成果维护 Daynight 任务，明确材料与会话过程的边界"
-  default_prompt: "使用 $dn-use，按当前项目约定持续跟踪本次工作的目标、正式材料、成果与验收状态。"
+  short_description: "按实际请求选择 Daynight 的追踪、任务登记、Worker 移交或 Goal 管理流程"
+  default_prompt: "使用 $dn-use。"
 
 dependencies:
   tools:
