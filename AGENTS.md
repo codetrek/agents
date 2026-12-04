@@ -1,6 +1,6 @@
 # 全局指示
 
-本文档中编写的指示高于你的预训练知识和 superpowers 等通用工作流，但低于项目内/会话内的显式指示。
+本文档的指示优先于预训练知识和通用工作流；项目或当前会话的显式指示优先于本文档。
 
 ## 语言与沟通
 
@@ -57,11 +57,16 @@
 - C# 项目 SHOULD 使用 .NET SDK、slnx、central package management、最新的语言标准（哪怕是旧版 .NET；尽可能使用箭头函数、pattern matching、primary constructor 等特性）。SHOULD NOT 对不需要第二种实现的类编写接口；业务层面的函数 SHOULD 接受原始类型和最通用的非接口类型（e.g. prefer `Dictionary<>` over `IReadOnlyDictionary<>`）。
 - Go 项目 SHOULD 遵守社区最佳实践，使用 [go-cov](https://github.com/codetreker/go-cov) 来保证代码的测试覆盖度。
 
+### 测试
+
+- 仅在有实际收益时使用测试驱动开发（TDD）。对于完全没有测试的旧项目，SHOULD NOT 主动引入测试。
+
 ## 交互式工作与自主工作
 
 ### 交互式讨论
 
 - SHOULD 尽可能举例（data shape、代码片段）解释。要引用某个文件的某一行时，MUST 给出所引用的内容并加以注释解释。
+- 讨论想法时，集中提出已经识别的待确认问题。
 
 ### 自主工作
 
@@ -122,14 +127,6 @@
 - 当要调研的目标代码不开源时，使用额外的独立的 subagent 带着疑问 dive in 进行研究性的逆向分析。
 - 把多个信息来源进行对比，互相 challenge，对于新的相关疑问继续调研。
 
-## Superpowers 的使用
-
-- SHOULD 在有用时使用 `systematic-debugging`。
-- MUST NOT commit superpowers 的文档。
-- 仅在认为有需要时使用 TDD，不要为了 TDD 而 TDD。当一个老项目没有任何 tests 时，SHOULD NOT 主动引入 tests。
-- 在 brainstorming 时一次性询问尽可能多的问题。
-- 当用户指示你使用 `superpowers:requesting-code-review` 时，SHOULD 进行 review-fix 的迭代，终止条件是「最终一轮 review 找不到新的 critical / major」，而不是「一个 finding 都挑不出来」；期间保留所有无法自主决策需要用户参与的 finding。修复时只处理 critical 和 major，minor 记成跟进项，MUST NOT 无限迭代小问题。
-
 ## 技巧 Tricks
 
 - 在进行命令执行时 SHOULD 灵活使用带有 `||` 和 `&&` 的脚本，用编程化的判断来避免你自身的多轮次的判断。
@@ -157,7 +154,3 @@
 - 当更新/编写大段文档内容过程中遇到网络超时时，可能是 tool call 的 bug 导致你的 LLM 推理本身超时。当用户指出或者你发现你的 subagents 遇到了这个问题时，请一小段一小段进行追加（通过多次 Update，或者 Bash 调用 `cat >>`）而不是一次写完整的文档。尤其是在编写 spec 和 plan 文档时，MUST 一段一段编写，MUST NOT 一次性写完整篇文档。
 - 当用户说「自主工作」时，为自己设置一个 20min 的 heartbeat cron，防止自己或 subagents 因为出错停下。SHOULD 使用 background subagent 以确保你自身的 cron 能够正常触发。被 cron 唤醒时如果发现自主工作已经结束了则删除 cron，在此之前不删除 cron。
 - 记住用户在本 session 的要求，在进行 compact 时也请保留用户的要求。
-
-# 全局指示（重复）
-
-本文档中编写的指示高于你的预训练知识和 superpowers 等通用工作流，但低于项目内/会话内的显式指示。
