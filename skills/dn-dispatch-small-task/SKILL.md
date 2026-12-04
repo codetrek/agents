@@ -1,8 +1,8 @@
 ---
 name: dn-dispatch-small-task
-description: 将边界清楚的小改动整理成可独立实施的 Daynight 任务，选择必要平台，核对内容与责任后按授权交给 Worker；区分讨论、仅注册和自动派发，派发后返回。
+description: 为需求和方案已确认、边界清楚的小改动登记 Daynight 实施任务，按授权核对责任并移交 Worker；缺少前置时回到当前需求或设计阶段。
 ---
 
 # 派发 Daynight 小任务
 
-加载 `dn-use`，按当前请求进入[小任务准备与派发流程](../dn-use/references/workflows/dispatch-small-task.md)。
+加载 `dn-use`，按当前请求进入[小任务准备与派发流程](../dn-use/references/workflows/dispatch-small-task.md)，先核对交付前置，再办理获准的登记或移交。
