@@ -21,6 +21,29 @@ function symlnk() {
     ln -s "$src" "$target"
 }
 
+function install_git_pull_cron() {
+    local entry='*/5 * * * * PATH="/opt/homebrew/bin:/usr/local/bin:$PATH" GIT_TERMINAL_PROMPT=0 git -C "$HOME/.agents" pull --ff-only >/dev/null # codetrek-agents:git-pull'
+    local current
+
+    if ! current=$(LC_ALL=C crontab -l 2>&1); then
+        case "$current" in
+            'no crontab for '*|'crontab: no crontab for '*) current= ;;
+            *) printf '%s\n' "$current" >&2; return 1 ;;
+        esac
+    fi
+
+    if grep -Fqx -- "$entry" <<< "$current"; then
+        return 0
+    fi
+
+    {
+        if [[ -n "$current" ]]; then
+            printf '%s\n' "$current"
+        fi
+        printf '%s\n' "$entry"
+    } | crontab -
+}
+
 ######################
 # .agents
 if ! [[ "$BASEDIR" -ef ~/.agents ]]; then
@@ -44,6 +67,8 @@ symlnk ../.agents/skills ~/.claude/skills
 mkdir -p ~/.copilot
 symlnk ../.agents/skills ~/.copilot/skills
 symlnk ../.agents/agents ~/.copilot/agents
+
+install_git_pull_cron
 
 ######################
 # Finally

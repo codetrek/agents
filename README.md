@@ -12,7 +12,7 @@ Keep authorization, stages, handoffs, and stopping conditions in `dn-use`: it de
 
 Install Git first. The installer clones the repository to `~/.agents` and runs setup. If that path already exists, preserve its contents before moving it aside, or run setup from your existing checkout.
 
-On macOS or Linux:
+On macOS or Linux, make sure `crontab` is available and the system's cron service is running:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/codetrek/agents/main/install.sh | bash
@@ -30,6 +30,10 @@ Setup links `~/.agents` to this checkout. If the checkout is already at `~/.agen
 
 Setup keeps links that already point to the intended location and repairs links that point elsewhere, including broken links. If a link path is occupied by a regular file or directory, setup stops and reports the path.
 
-## Update
+## Updates and removal
 
-Keep the checkout in place and run `git pull --ff-only` there. The installed skills link to this checkout, so skill changes are reflected on disk immediately. Start a new agent session if an existing one still shows the previous catalog. Rerun setup to restore missing or incorrect links. To uninstall, remove the links created by setup and keep the checkout intact.
+On macOS and Linux, setup adds a job to your crontab that runs `git pull --ff-only` in the installed checkout every five minutes. It preserves existing jobs and does not add another copy when setup is rerun. The scheduled job cannot prompt for credentials, so a private remote needs authentication that works unattended. Windows users can run `git pull --ff-only` in the checkout to update; the same command also works for an immediate update on macOS and Linux.
+
+The installed skills link to the checkout, so changes are reflected on disk immediately. Start a new agent session if an existing one still shows the previous catalog. Rerun setup to restore missing or incorrect links.
+
+To disable automatic updates, run `crontab -e` and remove the line marked `codetrek-agents:git-pull`. To uninstall, also remove the links created by setup and keep the checkout intact.
