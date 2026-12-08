@@ -39,7 +39,7 @@ description: 用于功能、系统、组件、RFC、技术方案以及迁移或�
 
 任务拆分、breakdown 或交付单元规划时，仓库没有明确要求的部分，优先使用 `plan-reviewable-changes`；仓库已有要求的部分，在满足仓库规则的前提下结合该 skill，确定合理的单元边界、规模、验证和交付顺序。
 
-按 [开发材料规范](../dn-use/references/documents.md#选择组织方式) 组织设计、交付计划、关联影响、运行观测及验收场景。Goal 单独保存并确认方案；简单独立任务可把需求与实现分节合写。关注适用决定，按风险合并或展开 `plan.md`、`side-effects.md`、`telem.md`、`test-flows.md`；这些材料与设计一起核对，不各自成为阶段。按实际问题覆盖：
+按 [开发材料规范](../dn-use/references/documents.md#选择组织方式) 组织设计、交付计划、关联影响、运行观测及验收场景。Goal 单独保存并确认方案；简单独立任务可把需求与实现分节合写。按风险选择独立保存或合写 `plan.md`、`side-effects.md`、`telem.md`、`test-flows.md`；合写时按 [合写规则](../dn-use/references/documents.md#合写规则) 为每份材料保留可引用的专节。这些材料与设计一起核对，不各自成为阶段。按实际问题覆盖：
 
 | 内容 | 应说明的事项 |
 |---|---|
