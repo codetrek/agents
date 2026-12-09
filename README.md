@@ -6,7 +6,7 @@ Reusable agent skills live in `skills/<name>/`. Each directory has a `SKILL.md` 
 
 **If Daynight were removed, would these instructions still help an agent produce a standalone deliverable?** If so, put the method in the relevant skill. For example, `my-architect-and-design` defines how to produce and review a design, whether or not the work is tracked in Daynight.
 
-Keep authorization, stages, handoffs, and stopping conditions in `dn-use`: it decides when a skill should run and what happens with its result. For example, `investigate-defect` produces diagnosis and repair evidence on its own; `dn-use` decides whether to stop at the findings, register a fix task, or hand it to a Worker. Leave Daynight commands, fields, and product behavior to the CLI and MCP tools and manuals.
+Keep authorization, stage outputs, handoffs, and stopping conditions in `dn-use`. Its workflows are usable without other skills; agents may discover and use relevant methods independently. For example, the defect workflow defines the evidence a fix task needs and when to stop at findings, register a task, or hand it to a Worker. Leave Daynight commands, fields, and product behavior to the CLI and MCP tools and manuals.
 
 ## Install
 
