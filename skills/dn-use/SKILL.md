@@ -25,4 +25,4 @@ description: 在当前工作上下文中使用 Daynight；按用户指示和当�
 | 为需求和方案已确认、边界清楚的小改动登记或派发任务 | [小任务准备与派发](references/workflows/dispatch-small-task.md) |
 | 调查缺陷或制定修复方案；按授权登记或移交修复任务 | [缺陷调查与修复移交](references/workflows/dig-bug-and-fix.md) |
 
-只使用通用规则或引用材料时，不把查阅行为当作启动流程的请求。
+只使用通用规则或引用材料时，不把查阅行为当作启动流程的请求。在已授权范围内执行或收尾普通 Task 时，即使未开启持续跟踪，也要按 [PR 交付关联](references/common.md#维护交付关联) 将实际交付 PR 写入任务属性并读回。
