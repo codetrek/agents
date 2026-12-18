@@ -67,7 +67,8 @@ function Install-GitPullTask($Checkout) {
     $gitLiteral = $git.Replace("'", "''")
     $command = @"
 `$env:GIT_TERMINAL_PROMPT = '0'
-& '$gitLiteral' -c credential.interactive=false pull --ff-only
+`$env:GIT_SSH_COMMAND = 'ssh -o BatchMode=yes -o ConnectTimeout=20'
+& '$gitLiteral' -c credential.interactive=false -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=20 pull --ff-only
 exit `$LASTEXITCODE
 "@
     $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
@@ -75,10 +76,21 @@ exit `$LASTEXITCODE
     $action = New-ScheduledTaskAction -Execute $powershell -WorkingDirectory $Checkout `
         -Argument "-NoProfile -NonInteractive -WindowStyle Hidden -EncodedCommand $encoded"
     $interval = New-TimeSpan -Minutes 15
-    $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).Add($interval) -RepetitionInterval $interval
+    $triggerParams = @{
+        Once = $true
+        At = (Get-Date).Add($interval)
+        RepetitionInterval = $interval
+    }
+    $durationParam = (Get-Command New-ScheduledTaskTrigger).Parameters['RepetitionDuration']
+    if ($null -ne $durationParam -and ($durationParam.ParameterSets.Values | Where-Object { $_.IsMandatory })) {
+        $triggerParams['RepetitionDuration'] = New-TimeSpan -Days 3650
+    }
+    $trigger = New-ScheduledTaskTrigger @triggerParams
     $userSid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
     $principal = New-ScheduledTaskPrincipal -UserId $userSid -LogonType Interactive -RunLevel Limited
     $settings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew `
+        -ExecutionTimeLimit (New-TimeSpan -Minutes 10) `
+        -StartWhenAvailable `
         -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 
     Register-ScheduledTask -TaskName "Codetrek Agents Git Pull ($userSid)" -Action $action `
@@ -94,7 +106,11 @@ try {
         Link-Item $repo $agents
     }
 
-    $codex = Join-Path $profileRoot '.codex'
+    $codex = if ($env:CODEX_HOME) {
+        [System.IO.Path]::GetFullPath($env:CODEX_HOME)
+    } else {
+        Join-Path $profileRoot '.codex'
+    }
     Ensure-Directory $codex
     Link-Item (Join-Path $agents 'AGENTS.md') (Join-Path $codex 'AGENTS.md')
     Link-Item (Join-Path $agents 'agents') (Join-Path $codex 'agents')

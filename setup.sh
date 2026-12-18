@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 set -e
 
+HOME_DIR="${HOME:?HOME is not set}"
 BASEDIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+AGENTS_DIR="$HOME_DIR/.agents"
+CODEX_DIR="${CODEX_HOME:-$HOME_DIR/.codex}"
 
 # symlnk <src> <dest>
 function symlnk() {
@@ -22,8 +25,13 @@ function symlnk() {
 }
 
 function install_git_pull_cron() {
-    local entry='*/15 * * * * PATH="/opt/homebrew/bin:/usr/local/bin:$PATH" GIT_TERMINAL_PROMPT=0 git -C "$HOME/.agents" pull --ff-only >/dev/null # codetrek-agents:git-pull'
+    local entry='*/15 * * * * PATH="/opt/homebrew/bin:/usr/local/bin:$PATH" GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=20" git -C "$HOME/.agents" -c credential.interactive=false -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=20 pull --ff-only >/dev/null # codetrek-agents:git-pull'
     local current updated
+
+    if ! command -v crontab >/dev/null 2>&1; then
+        echo "ERROR: crontab is required to configure automatic updates." >&2
+        return 1
+    fi
 
     if ! current=$(LC_ALL=C crontab -l 2>&1); then
         case "$current" in
@@ -35,13 +43,13 @@ function install_git_pull_cron() {
     if [[ -z "$current" ]]; then
         updated=$entry
     else
-        updated=$(awk -v entry="$entry" '
+        updated=$(ENTRY="$entry" awk '
             !/^[[:space:]]*#/ && / # codetrek-agents:git-pull$/ {
-                if (!installed++) print entry
+                if (!installed++) print ENVIRON["ENTRY"]
                 next
             }
             { print }
-            END { if (!installed) print entry }
+            END { if (!installed) print ENVIRON["ENTRY"] }
         ' <<< "$current")
     fi
 
@@ -52,27 +60,32 @@ function install_git_pull_cron() {
 
 ######################
 # .agents
-if ! [[ "$BASEDIR" -ef ~/.agents ]]; then
-    symlnk "$BASEDIR" ~/.agents
+if ! [[ "$BASEDIR" -ef "$AGENTS_DIR" ]]; then
+    symlnk "$BASEDIR" "$AGENTS_DIR"
 fi
 
 ######################
 # .codex
-mkdir -p ~/.codex
-symlnk ../.agents/AGENTS.md ~/.codex/AGENTS.md
-symlnk ../.agents/agents ~/.codex/agents
+mkdir -p "$CODEX_DIR"
+if [[ "$CODEX_DIR" == "$HOME_DIR/.codex" ]]; then
+    symlnk ../.agents/AGENTS.md "$CODEX_DIR/AGENTS.md"
+    symlnk ../.agents/agents "$CODEX_DIR/agents"
+else
+    symlnk "$AGENTS_DIR/AGENTS.md" "$CODEX_DIR/AGENTS.md"
+    symlnk "$AGENTS_DIR/agents" "$CODEX_DIR/agents"
+fi
 
 ######################
 # .claude
-mkdir -p ~/.claude
-symlnk ../.agents/AGENTS.md ~/.claude/CLAUDE.md
-symlnk ../.agents/skills ~/.claude/skills
+mkdir -p "$HOME_DIR/.claude"
+symlnk ../.agents/AGENTS.md "$HOME_DIR/.claude/CLAUDE.md"
+symlnk ../.agents/skills "$HOME_DIR/.claude/skills"
 
 ######################
 # .copilot
-mkdir -p ~/.copilot
-symlnk ../.agents/skills ~/.copilot/skills
-symlnk ../.agents/agents ~/.copilot/agents
+mkdir -p "$HOME_DIR/.copilot"
+symlnk ../.agents/skills "$HOME_DIR/.copilot/skills"
+symlnk ../.agents/agents "$HOME_DIR/.copilot/agents"
 
 install_git_pull_cron
 

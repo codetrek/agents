@@ -26,7 +26,7 @@ curl.exe -fsSL https://raw.githubusercontent.com/codetrek/agents/main/install.cm
 
 To choose a different checkout path, pass it after `bash -s --` in the Bash command or as the first argument to the downloaded `install.cmd`. You can also clone the repository yourself and run `setup.sh` or `setup.cmd` from the checkout.
 
-Setup links `~/.agents` to this checkout. If the checkout is already at `~/.agents`, setup uses it directly. Codex reads `~/.agents/skills` directly; Claude and Copilot each get a directory link to it. Setup also links the shared `AGENTS.md` for Codex and Claude, and the shared `agents/` directory for Codex and Copilot. It leaves `~/.codex/skills`, including `.system`, alone.
+Setup links `~/.agents` to this checkout. If the checkout is already at `~/.agents`, setup uses it directly. Codex reads `~/.agents/skills` directly; Claude and Copilot each get a directory link to it. Setup also links the shared `AGENTS.md` for Codex and Claude, and the shared `agents/` directory for Codex and Copilot (using `CODEX_HOME` when set, or `~/.codex` by default). It leaves Codex's `skills` directory, including `.system`, alone.
 
 Setup keeps links that already point to the intended location and repairs links that point elsewhere, including broken links. If a link path is occupied by a regular file or directory, setup stops and reports the path.
 

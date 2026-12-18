@@ -150,7 +150,7 @@
 
 - MUST NOT 提及自己的上下文耗尽。Claude Code 会自动压缩上下文，所以 NEVER 担心上下文用尽，NEVER 因为上下文原因而停止工作。
 - MUST NOT 使用 Claude 的 WebFetch tool，而是使用 curl 带上合适的 UA。如果 curl 无法满足对应页面的抓取需求，可以使用 curl r.jina.ai。使用 WebSearch 不受限制。
-- Prefer 通用的目录结构 over Claude 特有的目录结构：`CLAUDE.md` SHOULD 是到 `AGENTS.md` 的符号链接，`.claude/worktrees` SHOULD 是到 `.worktrees` 的符号链接，`.claude/skills` SHOULD 是到 `.agents/skills` 的符号链接。如果你发现一个 repo 没有这些 symlinks 的 setup 而你需要用到这些目录，SHOULD 创建这样的目录结构和 symlinks。
+- Prefer 通用的目录结构 over Claude 特有的目录结构：`CLAUDE.md` SHOULD 是指向 `AGENTS.md` 的符号链接，`.claude/worktrees` SHOULD 是指向 `../.worktrees`（仓库根下 `.worktrees`）的符号链接，`.claude/skills` SHOULD 是指向 `../.agents/skills`（仓库根下 `.agents/skills`）的符号链接。如果你在一个仓库中需要用到这些目录而尚未建立对应结构，SHOULD 按上述相对层级创建目录和符号链接。
 - 当更新/编写大段文档内容过程中遇到网络超时时，可能是 tool call 的 bug 导致你的 LLM 推理本身超时。当用户指出或者你发现你的 subagents 遇到了这个问题时，请一小段一小段进行追加（通过多次 Update，或者 Bash 调用 `cat >>`）而不是一次写完整的文档。尤其是在编写 spec 和 plan 文档时，MUST 一段一段编写，MUST NOT 一次性写完整篇文档。
 - 当用户说「自主工作」时，为自己设置一个 20min 的 heartbeat cron，防止自己或 subagents 因为出错停下。SHOULD 使用 background subagent 以确保你自身的 cron 能够正常触发。被 cron 唤醒时如果发现自主工作已经结束了则删除 cron，在此之前不删除 cron。
 - 记住用户在本 session 的要求，在进行 compact 时也请保留用户的要求。

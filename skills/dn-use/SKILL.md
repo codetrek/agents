@@ -11,7 +11,7 @@ description: 在当前工作上下文中使用 Daynight；按用户指示和当�
 
 ## 选择流程
 
-新功能或产品行为变更未指定下一阶段时，按 **Intent → Spec → Design → 交付** 从第一个尚未完成的阶段进入。先保存并核对意图文件或合写的意图专节，再进入 Spec；改动规模不能作为跳过该材料或后续确认的依据。
+新功能或产品行为变更未指定下一阶段时，按 **Intent → Spec → Design → 交付** 从第一个尚未完成的阶段进入。先保存并核对意图文件或合写的意图专节，再进入 Spec；改动规模不能作为跳过该材料的依据，确认要求遵循入口约定与项目规则。
 
 | 用户要做的事 | 流程 |
 | --- | --- |
@@ -22,7 +22,7 @@ description: 在当前工作上下文中使用 Daynight；按用户指示和当�
 | 明确要求持续推进指定 Goal 到整体验收 | [持续推进 Goal](references/workflows/drive-goal.md) |
 | 把已确认的交付计划登记成任务 | [交付任务登记](references/workflows/create-delivery-tasks.md) |
 | 把已登记的指定任务交给 Worker | [Worker 移交](references/workflows/handoff.md) |
-| 为需求和方案已确认、边界清楚的小改动登记或派发任务 | [小任务准备与派发](references/workflows/dispatch-small-task.md) |
+| 为边界清楚的小改动准备实施任务，按入口约定与授权登记或派发 | [小任务准备与派发](references/workflows/dispatch-small-task.md) |
 | 调查缺陷或制定修复方案；按授权登记或移交修复任务 | [缺陷调查与修复移交](references/workflows/dig-bug-and-fix.md) |
 
 只使用通用规则或引用材料时，不把查阅行为当作启动流程的请求。在已授权范围内执行或收尾普通 Task 时，即使未开启持续跟踪，也要按 [PR 交付关联](references/common.md#维护交付关联) 将实际交付 PR 写入任务属性并读回。
