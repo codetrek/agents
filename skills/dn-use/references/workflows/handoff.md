@@ -8,7 +8,7 @@
 
 单个 Task 只检查该对象和真正需要的来源，不扩大为整个链或 Goal。固定清单逐项处理，不选择更多工作。
 
-移交采用 [主任务与子任务规则](../common.md#主任务与子任务subtask) 的工作时，移交对象是**主任务**本身：核对主任务及其可见直接子任务后，仅对主任务启用 `allowAgents`，子任务保持 `allowAgents=false`。主任务被 Worker 领取进入 `in_progress` 后，由主任务执行者自主决定用自己的 subagent（或本地直接）完成子任务，或开启子任务的 `allowAgents` 交给其他 Worker。
+移交采用 [主任务与子任务规则](../common.md#主任务与子任务subtask) 的工作时，移交对象是**主任务**本身：核对主任务及其可见直接子任务后，仅对主任务启用 `allowAgents`，子任务保持 `allowAgents=false`。主任务被 Worker 领取进入 `in_progress` 后，由主任务执行者自主决定子任务执行方式，优先开启子任务 `allowAgents` 移交给其他 Worker，必要时也可由自己的 subagent 或本地直接完成。
 
 指定 Goal 时按 [Goal 组织与维护](goal.md) 核对实际身份与成员；本次只枚举其全部未完成普通直接子任务及所有页面，逐项核对实际 Parent。不能用依赖连通性、标题前缀或 progress 计数代替清单，也不把跨 Goal 或无 Parent 的前置加入移交范围。空 Goal 无任务可移交，失败读取不能当作空集合。
 
