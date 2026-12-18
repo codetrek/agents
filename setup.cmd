@@ -64,17 +64,15 @@ function Link-Item($Source, $Destination) {
 
 function Install-GitPullTask($Checkout) {
     $git = (Get-Command git.exe -CommandType Application).Source
-    $gitLiteral = $git.Replace("'", "''")
-    $command = @"
-`$env:GIT_TERMINAL_PROMPT = '0'
-`$env:GIT_SSH_COMMAND = 'ssh -o BatchMode=yes -o ConnectTimeout=20'
-& '$gitLiteral' -c credential.interactive=false -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=20 pull --ff-only
-exit `$LASTEXITCODE
-"@
-    $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
-    $powershell = Join-Path $PSHOME 'powershell.exe'
-    $action = New-ScheduledTaskAction -Execute $powershell -WorkingDirectory $Checkout `
-        -Argument "-NoProfile -NonInteractive -WindowStyle Hidden -EncodedCommand $encoded"
+    $wscript = Join-Path $env:SystemRoot 'System32\wscript.exe'
+    $launcher = Join-Path $Checkout 'scripts\git-pull.js'
+    if (-not (Test-Path -LiteralPath $launcher)) {
+        throw "Git pull launcher does not exist: $launcher"
+    }
+    $checkoutArg = $Checkout.TrimEnd('\')
+    if ($checkoutArg -match '^[A-Za-z]:$') { $checkoutArg += '\' }
+    $action = New-ScheduledTaskAction -Execute $wscript -WorkingDirectory $Checkout `
+        -Argument "//B //Nologo `"$launcher`" `"$git`" `"$checkoutArg`""
     $interval = New-TimeSpan -Minutes 15
     $triggerParams = @{
         Once = $true
