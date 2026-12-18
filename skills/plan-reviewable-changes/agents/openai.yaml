@@ -1,4 +1,4 @@
 interface:
-  display_name: "拆解为可独立审查的任务"
-  short_description: "在编码前划分完整、聚焦、可验证的改动，平衡审查规模与交付成本"
-  default_prompt: "使用 $plan-reviewable-changes 在实施前划分这项工作的交付单元，明确目标、预计代码与审查范围、验证方式和依赖顺序，兼顾审查负担与 CI/Review 开销。"
+  display_name: "任务规划与拆解"
+  short_description: "规划实施任务与 plan.md，将工作拆解为聚焦、可独立审查和验证的交付单元"
+  default_prompt: "使用 $plan-reviewable-changes 规划并拆解这项工作的实施任务与交付单元，明确目标、预计代码与审查范围、验证方式、依赖排程和安全交付顺序。"
