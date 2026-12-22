@@ -1,0 +1,4 @@
+interface:
+  display_name: "维护仓库指令与 Skills"
+  short_description: "按单一权威来源更新 AGENTS.md 与 skills/，并自查重复、冲突、冗余和断链"
+  default_prompt: "使用 $maintain-repo-instructions 更新本仓库的 AGENTS.md 或 skills/，同步关联文档并校验链接与一致性。"
