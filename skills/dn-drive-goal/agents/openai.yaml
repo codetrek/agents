@@ -1,4 +1,4 @@
 interface:
   display_name: "持续推进 Daynight Goal"
-  short_description: "Driver 设计与拆解，Worker 实施子任务，Driver 验收交回成果"
+  short_description: "Driver 设计拆解并监督 Worker 实现与防过度设计，验收交回成果"
   default_prompt: "使用 $dn-drive-goal，持续推进这个 Daynight Goal，直到整体验收完成。"
