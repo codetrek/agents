@@ -27,10 +27,10 @@ Driver 的目标是把 Goal 做成，推进中始终遵循四条策略：
 
 ## 核心推进循环
 
-1. **锚定目标与完成设计**：核实基线与达成标准，按 [功能阶段流程](feature-development.md) 复用有效材料、亲自补齐缺失的 Spec / Design / 验收定义并完成确认。
+1. **锚定目标与完成设计**：核实基线与达成标准，先读 [开发材料规范](../documents.md) 确定展开/紧凑材料清单（`intent.md` / `spec.md` / `design.md` / `test-flows.md` / `side-effects.md` / `telem.md` / `plan.md`，涉及数据/API 变更必设「数据与接口变更」专节），再按 [功能阶段流程](feature-development.md) 补齐缺失材料并完成确认。
 2. **拆解并登记实施**：按 [执行任务创建与移交硬清单](../task-creation-checklist.md) 与 [交付单元边界](../delivery-checks.md#交付单元边界) 拆解单元，优先排布高不确定性验证与最小端到端切片；`description`（≤ 1K 字）写明任务定义与 PR 合并责任，基于真实代码在附件落出具体「怎么做」方案；高漂移风险任务约定首个核对点，共享热点冲突分批错峰放行。按 [交付任务登记](create-delivery-tasks.md) 落库并读回核对 Parent、材料与依赖图。
 3. **移交 Worker 执行**：对合格任务调用 [Worker 移交](handoff.md) 开启 `allowAgents=true` 并读回；未完成前置的产物不能冒充已有输入。
-4. **Driver 验收、合并与关单**：亲自审查实际 diff（正确性、边界错误处理、是否过度设计）、验证证据与 CI，按 [交付关联规则](../common.md#维护交付关联) 同步 `pullRequests`，核对当前 HEAD、审批与未解决线程后按仓库规则合并 PR，上传该任务的验收报告附件并读回、在 `description` 记录简短结论，随即关闭该 Task（主任务待子任务终态且组合验收通过后关闭）。
+4. **Driver 验收、合并与关单**：亲自审查实际 diff（正确性、边界错误处理、是否过度设计）、验证证据与 CI，按 [交付关联规则](../common.md#维护交付关联) 同步 `pullRequests`，核对当前 HEAD、审批与未解决线程后按仓库规则合并 PR。**关闭 Task 前必须**按 [开发材料规范](../documents.md#归属评审和状态) 将该任务的验收报告上传为 Task 附件（如 `acceptance-report.md`）并读回、在 `description` 写入简短结论与附件引用，随后关闭该 Task（主任务待子任务终态且组合验收通过后关闭）。
 5. **推进剩余与后继**：核对后续任务、集成、消费者采用与进行中执行；后续新工作一律先登记独立 Task 再移交，不向已完成 Task 加活或直接给旧 Session 发消息代替新任务。
 6. **收尾前重新评估 Goal 达成度**：全部任务终态甚至既有 `test-flows.md` 全部通过均不等同 Goal 达成。收尾前跳出任务清单，回到 Goal 原始意图、用户问题与真实运行结果检查是否仍有集成缝隙、边界遗漏、消费者迁移或体验/性能缺口：范围内缺口保持 Goal 为 `in_progress` 并回到第 1–2 步补齐；实质目标或范围调整交由用户确认。
 
@@ -68,6 +68,6 @@ Driver 维护全部活跃与待验收任务的监控清单，在中间核对点�
 
 ## 整体验收与结束
 
-完成第 6 步 Goal 达成度重评估、确认无剩余目标缺口后，Driver 按已确认规格与 `test-flows.md` 对组合成果执行整体验收。随后按 [整体完成规则](goal.md#核验整体完成与返回) 将整体验收报告（含 Goal 达成度重评估结论）上传为 Goal 附件并读回、更新 Goal `description` 摘要、核对 `completionBlocked=false` 后关闭 Goal，并清理本次创建的定时任务与临时资源。
+完成第 6 步 Goal 达成度重评估、确认无剩余目标缺口后，Driver 按已确认规格与 `test-flows.md` 对组合成果执行整体验收。**关闭 Goal 前必须**按 [开发材料规范](../documents.md#归属评审和状态) 与 [整体完成规则](goal.md#核验整体完成与返回) 将整体验收报告（如 `acceptance-report.md`，含 Goal 达成度重评估结论）上传为 Goal 附件并读回、更新 Goal `description` 摘要与引用、核对 `completionBlocked=false` 后再提交 `done`，并清理本次创建的定时任务与临时资源。
 
 仅在 Goal 实际完成、用户暂停/停用，或已证实需外部介入且无其他可独立推进的授权工作时交回；未完成时保留真实状态与最小恢复上下文，不询问是否继续已授权工作。
