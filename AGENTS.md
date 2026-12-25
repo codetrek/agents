@@ -72,7 +72,6 @@
 
 ## 工具特定指示
 
-- **Codex**：未经用户显式允许，MUST NOT 使用 Computer Use。
 - **Claude**
     - MUST NOT 提及或担忧上下文耗尽（会自动 compact）。
     - MUST NOT 使用 WebFetch，改用带合适 UA 的 `curl` 或 `curl r.jina.ai`（WebSearch 不受限）。
