@@ -5,4 +5,4 @@ description: 核对并移交已登记的 Daynight 任务，支持指定 Task、�
 
 # 移交给Agent自动执行
 
-加载 `dn-use`，按当前请求进入[Worker 移交流程](../dn-use/references/workflows/handoff.md)。
+先读取 [执行任务创建与移交硬清单](../dn-use/references/task-creation-checklist.md)，再按当前请求进入 [Worker 移交流程](../dn-use/references/workflows/handoff.md)。

@@ -5,4 +5,4 @@ description: 按目标仓库规范持续推进指定 Daynight Goal；由 Driver 
 
 # 持续推进 Daynight Goal
 
-加载 `dn-use`，按当前请求进入[持续推进 Goal 的流程](../dn-use/references/workflows/drive-goal.md)。
+按当前请求进入 [持续推进 Goal 的流程](../dn-use/references/workflows/drive-goal.md)；创建或移交实施任务前先逐项核对 [执行任务创建与移交硬清单](../dn-use/references/task-creation-checklist.md)。
