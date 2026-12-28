@@ -1,0 +1,7 @@
+interface:
+  display_name: "精简说明文档"
+  short_description: "审计面向 agent 的说明文档，将可强制规则转为代码/类型/lint/测试，并用盲测消融裁剪剩余文本"
+  default_prompt: "使用 $no-prose 审计当前范围内的面向 agent 说明文档，先把可机械执行的规则编码为类型、lint 或测试并删除死文本，再按需对幸存文字做盲测消融与裁剪。"
+
+policy:
+  allow_implicit_invocation: false

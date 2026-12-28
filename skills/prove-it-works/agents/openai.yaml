@@ -1,0 +1,7 @@
+interface:
+  display_name: "证明它真的有效"
+  short_description: "完成任务后、宣告结束前对照真实产物直接验证，优先用确定性脚本复现比对"
+  default_prompt: "使用 $prove-it-works，直接检查真实产物（运行功能、读取实际值、检查 diff）验证当前任务的输出，能脚本化时编写可重复执行的比对脚本。"
+
+policy:
+  allow_implicit_invocation: false

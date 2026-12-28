@@ -33,8 +33,8 @@ Task 划分来自用户要追踪的工作目标、独立成果与项目明确流
 
 ## 确定连接和已有工作
 
-- 发现当前可用的 Daynight MCP 工具与手册，建上下文时读取 [产品概念](daynight://manuals/concepts.md) 与 [任务与生命周期](daynight://manuals/tasks.md)；服务不可用时说明保存缺口并继续可独立完成的已授权工作。
-- 优先使用明确的项目/任务引用；否则核对仓库实际 Git remote，用 `project_show` 按仓库地址解析唯一项目（无隐含当前项目，查不到不代表获准创建）。判断责任时用独立认证身份核对当前账号。
+- 发现当前可用的 Daynight MCP 工具与手册，建上下文时读取 [MCP 总览](daynight://manuals/overview.md)、[产品概念](daynight://manuals/concepts.md) 与 [任务与生命周期](daynight://manuals/tasks.md)；服务不可用时说明保存缺口并继续可独立完成的已授权工作。
+- 优先使用明确的项目/任务引用；否则核对仓库实际 Git remote，用 `project_query(repoUrl)` 按仓库地址解析唯一项目（无隐含当前项目，查不到不代表获准创建）。判断责任时用 `team_query(team: "personal")` 核对当前认证账号 UUID。
 - 查重、复用、版本冲突、响应丢失与终态保护遵循 [写入安全与异常恢复](write-safety.md)。
 
 ## 保存有效成果与必要进展
@@ -46,7 +46,7 @@ Task 划分来自用户要追踪的工作目标、独立成果与项目明确流
 ## 维护交付关联
 
 - 创建 PR 或确认已有 PR 属于普通 Task 实际交付后，**立即**将真实 `{ url, title }` 写入该 Task 的 `pullRequests` 属性并读回，无需等到合并（同一会话执行、Worker 执行与 Driver 验收均适用，不依赖持续跟踪是否激活）。仅供参考的 PR 不写入，尚无 PR 不填占位值；描述、Thread 或回复中的链接不能替代该属性。
-- 写入前按 [任务写入手册](daynight://manuals/task-writes.md) 通过 `task_properties` 读当前属性与 Task 版本，按 URL 合并保留其余条目，在 `task_update` 中提交准确 `ifVersion` 与 `setProperties: { pullRequests: [...] }` 并读回核对。
+- 写入前按 [任务写入手册](daynight://manuals/task-writes.md) 通过 `task_show(include: ["properties"])` 读当前属性与 Task 版本，按 URL 合并保留其余条目，在 `task_update` 中提交准确 `ifVersion` 与 `setProperties: { pullRequests: [...] }` 并读回核对。
 - 交回或提交 `done` 前确认全部实际交付 PR 已写入并读回；有 PR 但无法写入时保持未完成并报告缺口。接手已终态成果时可按已有维护授权补齐遗漏属性，无需重开任务。
 - 仓库使用原生 Issue 时另按仓库规则同步映射与收尾；共享 Issue 未完成不阻止单 Task 完成。
 

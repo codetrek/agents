@@ -1,6 +1,7 @@
 ---
 name: herdr-team
 description: 手工启用 Herdr 团队模式，由最左侧 leader 协调，右侧 Codex teammates 自主执行完整任务，并持续巡检进展。
+disable-model-invocation: true
 ---
 
 # Herdr 团队模式

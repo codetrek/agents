@@ -1,0 +1,4 @@
+interface:
+  display_name: "防止过度防御式编程"
+  short_description: "明确信任边界与不变量归属，快速暴露错误，消除冗余校验、静默兜底与假设性保护层"
+  default_prompt: "使用 $no-over-defense 检查或优化设计、代码与评审意见，明确信任边界与失败语义，消除冗余校验、静默兜底和无依据的防御分支。"

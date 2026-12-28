@@ -1,6 +1,7 @@
 ---
 name: evaluate-architecture
 description: 仅在用户显式调用 $evaluate-architecture 时运行。基于实际场景评价现有仓库、系统或模块的架构，按证据给出分维度判断和改进优先级。
+disable-model-invocation: true
 ---
 
 # 评价现有架构

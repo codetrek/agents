@@ -1,6 +1,6 @@
 ---
 name: design-postgres-indices
-description: 在开发阶段设计、优化或审查 PostgreSQL 索引。适用于编写或修改查询、规划索引迁移，以及在无法访问生产数据库时评估联合索引列顺序、索引复用和查询执行计划。
+description: 编写或修改 PostgreSQL 查询、设计或审查索引及规划索引迁移时使用。在无法访问生产数据库时评估联合索引列顺序、索引复用和查询执行计划。
 ---
 
 # 设计 PostgreSQL 索引

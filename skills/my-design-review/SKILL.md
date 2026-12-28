@@ -1,11 +1,11 @@
 ---
 name: my-design-review
-description: 用于设计文档、RFC 和技术方案的独立评审。依据已确认要求、当前设计及原始定义，按实际风险选择评审视角，输出分级且范围明确的 finding、证据缺口与当前版本结论。
+description: 需要对现有设计文档、RFC 或技术方案进行独立评审时使用。依据已确认要求、当前设计及原始定义，按实际风险选择视角，输出分级且范围明确的 finding、证据缺口与当前版本结论。
 ---
 
 # 设计方案评审
 
-独立判断方案能否满足已确认目标及哪些问题需修正或决策；围绕实际约定、可观察后果与证据，不预设必须加模式、缓存或抽象。
+独立判断方案能否满足已确认目标及哪些问题需修正或决策；围绕实际约定、可观察后果与证据，不预设必须加模式、缓存、抽象或防御性兜底。
 
 ## 范围、阶段与原始依据
 
@@ -14,6 +14,7 @@ description: 用于设计文档、RFC 和技术方案的独立评审。依据已
 - 绑定所有 reviewer 到同一材料版本或内容 hash，输入变化后重新核对。合写材料按同样标准核对各独立专节。重点按以下规范查证：
   - 数据/持久化/API/协议变更核对 [数据与接口变更定义](../my-architect-and-design/SKILL.md#数据与接口变更定义) 专节完整性；
   - 架构合理性与复用核对 [简单方案与复用要求](../my-architect-and-design/SKILL.md#优先采用简单可行方案)（避免忽略简单方案或叠加特判/旁路）；
+  - 边界、不变量与失败语义核对 [no-over-defense](../no-over-defense/SKILL.md)（避免层层重复防御、静默兜底/吞错、无语义默认值或为假设性故障堆叠保护层）；
   - 独立发布的服务与客户端核对 [独立发布与版本共存](../my-architect-and-design/SKILL.md#独立发布与版本共存)（不以用户同步升级为前提，不把旧数据迁移等同客户端升级）；
   - 验收方案核对 [验收对象与环境](../plan-reviewable-changes/SKILL.md#代码验收的对象与环境)（不以线上实例/Release 代替候选代码，不留无人负责的「部署后再验」）。
 
@@ -23,14 +24,14 @@ description: 用于设计文档、RFC 和技术方案的独立评审。依据已
 
 | 视角 | 核对重点 |
 |---|---|
-| 架构与边界 | 模块职责、依赖、持久化与交换格式、公开接口、共享类型所有权、权限、一致性、迁移与生命周期 |
-| 可维护性与实施 | 可实施性、交付单元规模与安全切分、复杂度、代码组织与错误处理 |
+| 架构与边界 | 模块职责、依赖、信任边界与不变量归属、持久化与交换格式、公开接口、共享类型所有权、权限、一致性、迁移与生命周期 |
+| 可维护性与实施 | 可实施性、交付单元规模与安全切分、复杂度、代码组织与错误处理（含过度防御、静默回退与冗余校验） |
 | 验证策略 | 候选版本、受控环境、执行责任、真实与受控依赖边界、错误/竞态覆盖与集成/E2E |
 | 性能与资源 | 实际规模、频率、热路径、资源预算与整体执行维护成本 |
 | 运行与观测 | 异步边界、上下文、取消、失败、资源归属与可查询观测证据 |
 | 模型工具表面 | 仅涉及模型工具时，核对语义、输入输出、往返成本、准确性与平台限制 |
 
-相关约定按需参照 [code-structure](../code-structure/SKILL.md)、[write-layered-tests](../write-layered-tests/SKILL.md)、[plan-reviewable-changes](../plan-reviewable-changes/SKILL.md)、[可观测性要求](../my-architect-and-design/references/observability.md) 与 [专项判断要求](references/specialized-lenses.md)。
+相关约定按需参照 [code-structure](../code-structure/SKILL.md)、[no-over-defense](../no-over-defense/SKILL.md)、[write-layered-tests](../write-layered-tests/SKILL.md)、[plan-reviewable-changes](../plan-reviewable-changes/SKILL.md)、[可观测性要求](../my-architect-and-design/references/observability.md) 与 [专项判断要求](references/specialized-lenses.md)。
 
 ## 分级 Finding 与收敛结论
 
@@ -43,4 +44,5 @@ description: 用于设计文档、RFC 和技术方案的独立评审。依据已
 | Minor | 对当前目标无实质影响的局部质量改进，不阻塞 |
 
 - 按实际影响定级，不因缺少模板章节或偏好定级；新增能力、无关清理与小建议延后，不借评审扩范围。
+- 评审自身同样遵守 [no-over-defense](../no-over-defense/SKILL.md)：仅对已确认要求、现有契约或可证明的真实故障路径提 finding，不以「以防万一」要求内部模块重复校验、添加无语义 fallback、静默吞错或针对不可达状态增加保护分支。
 - 汇总前确认 reviewer 已完整结束且对应当前版本，只列真实参与者和模型，明确覆盖缺口。去重并保留全部有依据的 Critical/Major、待决策项与证据缺口；无 Critical/Major 不等于用户已接受或授权实施。需要落盘保存时遵循材料归属并读回引用。

@@ -1,6 +1,6 @@
 ---
 name: dn-drive-goal
-description: 按目标仓库规范持续推进指定 Daynight Goal；由 Driver 完成设计与拆解，组织并监督 Worker 执行实施任务（核查实现正确性与防止过度设计），验收交回的成果并推进到整体完成。
+description: 需要持续推进指定 Daynight Goal 直至整体完成时使用。按目标仓库规范由 Driver 完成设计与拆解，组织并监督 Worker 执行实施任务（核查实现正确性与防止过度设计），并验收交回成果。
 ---
 
 # 持续推进 Daynight Goal

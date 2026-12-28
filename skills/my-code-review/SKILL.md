@@ -1,6 +1,6 @@
 ---
 name: my-code-review
-description: 对本地代码或远端 PR 进行审查，核实具体缺陷、调用者影响和相关验证证据，给出分级、可操作的审查结论。
+description: 需要审查本地代码改动或远端 PR 时使用。核实具体缺陷、调用者影响和相关验证证据，给出分级、可操作的审查结论。
 ---
 
 # 代码审查
@@ -15,7 +15,7 @@ description: 对本地代码或远端 PR 进行审查，核实具体缺陷、调
 ## 理解改动与独立核查
 
 - 读取完整 diff（含新增、删除、重命名、测试、配置、迁移与文档），不在首个问题处停手；按需追踪调用者、数据流与底层实现，核对输入输出与权限、状态并发、持久化转换、公开接口/共享类型、错误处理、取消与资源生命周期、边界与资源成本。
-- 改变独立升级组件间协议时，按确认的版本支持政策核查真实已发布消费者与关键版本组合（同源码调用者同步改或同版本 E2E 通过不足以证明兼容）。相关约定按需参考 [code-structure](../code-structure/SKILL.md)、[write-layered-tests](../write-layered-tests/SKILL.md) 与 [plan-reviewable-changes](../plan-reviewable-changes/SKILL.md)。
+- 改变独立升级组件间协议时，按确认的版本支持政策核查真实已发布消费者与关键版本组合（同源码调用者同步改或同版本 E2E 通过不足以证明兼容）。相关约定按需参考 [code-structure](../code-structure/SKILL.md)、[no-over-defense](../no-over-defense/SKILL.md)、[write-layered-tests](../write-layered-tests/SKILL.md) 与 [plan-reviewable-changes](../plan-reviewable-changes/SKILL.md)。
 - 作者自查不替代独立 review：按规模和风险委派独立 reviewer 共享同一基线与快照（当前已是独立 reviewer 则直接审，不递归）；默认沿用会话模型，多角色不称多模型；reviewer 异常先查明并确认退出再按预算补齐，无法恢复则报告缺口。
 - 用调用路径、静态分析、针对性复现或受控隔离环境检查核实候选问题，遵守项目重试约定；结果绑定实际版本与环境，未执行的检查明确标出。
 

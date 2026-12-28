@@ -1,6 +1,6 @@
 ---
 name: dn-dispatch-small-task
-description: 为边界清楚的小改动准备完整的 Daynight 实施任务，按授权核对责任并移交 Worker；显式调用时可自主收敛常规规格与设计细节，超出小任务边界或涉及重大取舍时交由用户确认。
+description: 需要为边界清楚的小改动准备 Daynight 实施任务并移交 Worker 时使用。按授权核对责任并完成登记与移交；显式调用时可自主收敛常规规格与设计细节，超出小任务边界或涉及重大取舍时交由用户确认。
 ---
 
 # 派发 Daynight 小任务

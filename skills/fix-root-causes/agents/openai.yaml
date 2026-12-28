@@ -1,0 +1,7 @@
+interface:
+  display_name: "修复根因"
+  short_description: "调试时将症状回溯到最初出错处修复，区分合法状态处理与掩盖缺陷，排查同类问题"
+  default_prompt: "使用 $fix-root-causes 调试当前问题，先复现并追查系统最初出错的源头，区分合法状态与非法状态，排查并修复所有同类缺陷。"
+
+policy:
+  allow_implicit_invocation: false

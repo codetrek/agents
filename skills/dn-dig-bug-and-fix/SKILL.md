@@ -1,6 +1,6 @@
 ---
 name: dn-dig-bug-and-fix
-description: 深入调查指定缺陷、验证根因并确定修复与回归验证方案，将完整修复任务登记到 Daynight 并交给 Worker 实施。
+description: 需要调查指定缺陷并将完整修复任务登记到 Daynight 交给 Worker 实施时使用。验证根因、确定修复与回归验证方案，按授权完成任务登记与移交。
 ---
 
 # 调查缺陷并派发Daynight修复任务

@@ -56,6 +56,6 @@ Goal 维护正式意图、当前有效 spec、架构、任务拆分、关键决�
 - 属于当前确认目标范围内的缺口，继续补齐设计、登记后续 Task 并推进；
 - 属于实质范围变化或外部条件阻塞，提出具体发现与建议，不虚构完成。
 
-整体验收通过且必要 PR 合并与原生收尾完成后，按 [材料归属规则](../documents.md#归属评审和状态) 将整体验收报告上传为 Goal 附件并读回，更新 Goal `description` 结论摘要与引用。随后按 [Daynight 依赖手册](daynight://manuals/dependencies.md) 调用 `goal_dependencies_show` 核对 `completionBlocked`：仅当确认为 `false` 时用准确版本提交 `done` 并读回；若阻塞、读取失败或写入被拒，保留状态并如实报告，不擅自改动前置。
+整体验收通过且必要 PR 合并与原生收尾完成后，按 [材料归属规则](../documents.md#归属评审和状态) 将整体验收报告上传为 Goal 附件并读回，更新 Goal `description` 结论摘要与引用。随后按 [Daynight 依赖手册](daynight://manuals/dependencies.md) 调用 `task_graph(mode: "goalDependencies")` 核对 `completionBlocked`：仅当确认为 `false` 时用准确版本提交 `done` 并读回；若阻塞、读取失败或写入被拒，保留状态并如实报告，不擅自改动前置。
 
 返回实际 Goal、成员与材料引用、整体结论、状态及缺口；仅组织或登记的请求到此结束。

@@ -1,6 +1,6 @@
 ---
 name: dn-draft-proposal
-description: 用户希望将粗略想法、改进方向或待讨论问题留存到 Daynight 时，整理已有上下文并创建或复用 proposed 任务；保留假设和待确认事项，不推进实施或自动派发。
+description: 需要将粗略想法、改进方向或待讨论问题留存到 Daynight 时使用。整理已有上下文并创建或复用 proposed 任务，保留假设和待确认事项，不推进实施或自动派发。
 ---
 
 # 起草 Daynight 提案
